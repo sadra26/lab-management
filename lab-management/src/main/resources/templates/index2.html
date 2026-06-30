@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+</head>
+<body>
+    <h1>Selamat datang di Dashboard Admin</h1>
+    <p th:text="${message}"></p>
+
+    <h1>Form Input</h1>
+
+    <form method="POST">
+        <input type="text" name="textField" placeholder="Masukkan Nama 
+        Anda">
+        <input type="number" name="numberField" placeholder="Masukkan Umur Anda">
+        <input type="submit" value="submit">
+    </form>
+
+    <h1>Data tabel</h1>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Nama</th>
+            <th>Umur</th>
+        </tr>
+        <tr th:each="key : ${value}">
+            <td th:text="${key.id}"></td>
+            <td th:text="${key.name}"></td>
+            <td th:text="${key.age}"></td>
+        </tr >
+    </table>
+
+</body>
+</html>
